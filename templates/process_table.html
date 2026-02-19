@@ -1,0 +1,44 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Process Name</th>
+            <th scope="col">Group</th>
+            <th scope="col">Supervisor</th>
+            <th scope="col">Status</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for process in processes %}
+        <tr>
+            <th scope="row"><input class="form-check-input" type="checkbox" value=""></th>
+            <td>{{ process.name }}</td>
+            <td>{{ process.group }}</td>
+            <td>{{ process.supervisor.name }}</td>
+            <td><span class="badge text-bg-{% if process.statename=='RUNNING' %}success{% else %}danger{% endif %}">
+                    {{ process.statename }}</span>
+            </td>
+            <td>
+                <a class="btn  btn-sm">
+                    <i class="fs-5 text-success ti ti-player-play-filled"></i>
+                </a>
+                <a class="btn  btn-sm">
+                    <i class="fs-5 text-danger ti ti-player-stop-filled"></i>
+                </a>
+                <span class="dropdown">
+                    <a class="btn  btn-sm" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fs-5 ti ti-dots-vertical"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Info</a></li>
+                        <li><a class="dropdown-item" href="#">Output Log</a></li>
+                        <li><a class="dropdown-item" href="#">Error Log</a></li>
+                    </ul>
+                </span>
+
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
